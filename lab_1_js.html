@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая 1 </title>
+</head>
+<body>
+    <style>
+       body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        form[name="frm"] {
+            background-color: rgb(230, 230, 230);
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            
+            & label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: bold;
+                color: #333;
+            }
+            
+            & input {
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 20px;
+                border: 1px rgb(0, 0, 0)#000000;
+                border-radius: 5px;
+                font-size: 16px;
+                box-sizing: border-box;
+            } 
+            
+            & button {
+                width: 100%;
+                padding: 12px;
+                background-color: #4a6fc7;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+        }
+    </style>
+    
+    <form name="frm">
+        <label for="n">Введите предел</label>
+        <input name="getN" type="number">
+        <label for="x">Введите x</label>
+        <input name="getX" type="number">
+        <button type="button" onclick="calculate()">Посчитать</button>
+    </form>
+
+    <script>
+        function calculate() {
+            let n = +(document.forms.frm.elements.getN.value);
+            let x = +(document.forms.frm.elements.getX.value);
+
+            let result = calculating(n, x);
+           
+            alert(`Результат ${result}`);
+            }
+
+            function calculating(n, x) {
+                let s = 0;
+                for(let i=0; n >= i; i++) {
+                    s = s + (Math.pow(-1, i) * Math.pow(x - 1, i + 1) / (i + 1))
+                }
+                return s;
+            }
+    </script>
+</body>
+</html>
